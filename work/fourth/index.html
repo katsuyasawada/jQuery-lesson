@@ -61,7 +61,7 @@
       // ・連続で何回もホバーした時、手を止めているのにリストがスライドし続けないか
       // ・出てきたリストの上にホバーできるか
       // ※必ずレビュー前に上記挙動が問題ないか確認すること
-     $(function(){
+      $(function(){
         const a=$(".menu__list").children();
           a.hover(function(){
             $(this).children().next().stop().slideDown()

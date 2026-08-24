@@ -17,119 +17,110 @@
   <script src="../../common/js/jquery.js"></script>
   <script>
     // 回答はここに書いてね
-$(function () {
+    $(function () {
 
-  let wrapper = $('.wrapper');
+      let wrapper = $('.wrapper');
 
-// 「ポケモンを探す」後
-let encountHtml =
-`
-  <p class="name"></p>
-  <div>
-    <img class="img" src="" alt="">
-  </div>
-  <div>
-    <button class="btn" id="catch">捕まえる</button>
-    <button class="btn" data-js="reset">逃げる</button>
-  </div>
-`;
+      // 「ポケモンを探す」後
+      let encountHtml =
+      `
+      <p class="name"></p>
+      <div>
+        <img class="img" src="" alt="">
+      </div>
+      <div>
+        <button class="btn" id="catch">捕まえる</button>
+        <button class="btn" data-js="reset">逃げる</button>
+      </div>
+      `;
 
-// 「捕まえる」成功時
-let doneHtml =
-`
-  <p class="name">ゲットしました</p>
-  <div>
-    <img class="img" src="" alt="">
-  </div>
-  <button class="btn" data-js="reset">戻る</button>
-`;
+      // 「捕まえる」成功時
+      let doneHtml =
+      `
+      <p class="name">ゲットしました</p>
+      <div>
+        <img class="img" src="" alt="">
+      </div>
+      <button class="btn" data-js="reset">戻る</button>
+      `;
 
-// 「捕まえる」失敗時
-let failHtml =
-`
-  <p class="text">逃げられてしまった...</p>
-  <button class="btn mt" data-js="reset">戻る</button>
-`;
-
-
-
-// ポケモンを探すの処理
-$(document).on('click', '#pokemon_search', function () {
-
-  let pokemonNumber = Math.floor(Math.random() * 151) + 1;
-
-  $.ajax({
-    url: `https://pokeapi.co/api/v2/pokemon/${pokemonNumber}`,
-    method: 'GET'
-  })
-  .done(function (res) {
-
-    wrapper.html(encountHtml);
-
-    $('.img').attr('src', res.sprites.front_default);
-
-    $.ajax({
-      url: res.species.url,
-      method: 'GET'
-    })
-    .done(function (data) {
-
-      for (let i = 0; i < data.names.length; i++) {
-
-        if (data.names[i].language.name === 'ja') {
-          $('.name').text(data.names[i].name);
-        }
-
-      }
-
-    });
-
-  });
-
-});
+      // 「捕まえる」失敗時
+      let failHtml =
+      `
+      <p class="text">逃げられてしまった...</p>
+      <button class="btn mt" data-js="reset">戻る</button>
+      `;
 
 
-  // 捕まえるの処理
-  $(document).on('click', '#catch', function () {
 
-    let result = Math.random();
+      // ポケモンを探すの処理
+      $(document).on('click', '#pokemon_search', function () {
 
-    if (result < 0.5) {
+        let pokemonNumber = Math.floor(Math.random() * 151) + 1;
 
-      wrapper.html(doneHtml);
+        $.ajax({
+          url: `https://pokeapi.co/api/v2/pokemon/${pokemonNumber}`,
+          method: 'GET'
+        })
+        .done(function (res) {
 
-      $.ajax({
-        url: 'https://pokeapi.co/api/v2/item/4',
-        method: 'GET'
-      })
-      .done(function (data) {
+          wrapper.html(encountHtml);
 
-        $('.img').attr('src', data.sprites.default);
-        $('.img').attr('alt', data.name);
+          $('.img').attr('src', res.sprites.front_default);
 
+          $.ajax({
+            url: res.species.url,
+            method: 'GET'
+          })
+
+          .done(function (data) {
+
+            for (let i = 0; i < data.names.length; i++) {
+
+              if (data.names[i].language.name === 'ja') {
+                $('.name').text(data.names[i].name);
+              }
+            }
+          });
+        });
       });
 
-    } else {
+      // 捕まえるの処理
+      $(document).on('click', '#catch', function () {
 
-      wrapper.html(failHtml);
+        let result = Math.random();
 
-    }
+        if (result < 0.5) {
 
-  });
+          wrapper.html(doneHtml);
 
+          $.ajax({
+            url: 'https://pokeapi.co/api/v2/item/4',
+            method: 'GET'
+          })
+          .done(function (data) {
 
-  // 逃げるの処理
-  $(document).on('click', '[data-js="reset"]', function () {
+            $('.img').attr('src', data.sprites.default);
+            $('.img').attr('alt', data.name);
+          });
 
-    wrapper.html(`
-      <button type="button" class="btn search-btn" id="pokemon_search">
-        ポケモンを探す
-      </button>
-    `);
+        }
+        else {
 
-  });
+           wrapper.html(failHtml);
+        }
+      });
 
-});
+      // 逃げるの処理
+      $(document).on('click', '[data-js="reset"]', function () {
+
+        wrapper.html(`
+          <button type="button" class="btn search-btn" id="pokemon_search">
+            ポケモンを探す
+          </button>
+        `);
+      });
+    });
   </script>
 </body>
 </html>
