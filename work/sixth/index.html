@@ -62,8 +62,8 @@
           url: `https://pokeapi.co/api/v2/pokemon/${pokemonNumber}`,
           method: 'GET'
         })
+        
         .done(function (res) {
-
           wrapper.html(encountHtml);
 
           $('.img').attr('src', res.sprites.front_default);
@@ -72,16 +72,23 @@
             url: res.species.url,
             method: 'GET'
           })
-
+        
           .done(function (data) {
-
             for (let i = 0; i < data.names.length; i++) {
 
               if (data.names[i].language.name === 'ja') {
                 $('.name').text(data.names[i].name);
               }
             }
+          })
+          
+          .fail(function () {
+            alert('ポケモンの名前の取得に失敗しました');
           });
+        })
+
+        .fail(function () {
+          alert('ポケモンの取得に失敗しました');
         });
       });
 
